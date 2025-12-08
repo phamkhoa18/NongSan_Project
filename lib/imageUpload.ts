@@ -4,6 +4,25 @@
 
 const IMAGE_SERVER_URL = process.env.IMAGE_SERVER_URL || 'http://localhost:3001';
 
+/**
+ * Convert Image Server URL to proxy URL for Next.js Image component
+ * This bypasses the private IP restriction
+ */
+export function getImageProxyUrl(imageUrl: string): string {
+  // If already a proxy URL, return as is
+  if (imageUrl.includes('/api/image-proxy')) {
+    return imageUrl;
+  }
+
+  // If it's from Image Server, convert to proxy URL
+  if (imageUrl.startsWith(IMAGE_SERVER_URL) || imageUrl.startsWith('http://localhost:3001') || imageUrl.startsWith('http://127.0.0.1:3001')) {
+    return `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`;
+  }
+
+  // Otherwise return as is
+  return imageUrl;
+}
+
 export interface ImageUploadResponse {
   success: boolean;
   data?: {

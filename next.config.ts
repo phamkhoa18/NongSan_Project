@@ -40,8 +40,9 @@ const nextConfig: NextConfig = {
         pathname: "/uploads/**",
       },
     ],
-    // Allow unoptimized images in development to bypass private IP check
-    unoptimized: process.env.NODE_ENV === "development",
+    // Allow unoptimized images to bypass private IP check
+    // Set to true if you don't have a domain for Image Server
+    unoptimized: true, // Set to false if you have a domain for Image Server
   },
 };
 
