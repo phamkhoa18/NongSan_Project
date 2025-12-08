@@ -25,7 +25,23 @@ const nextConfig: NextConfig = {
         port: "8888",
         pathname: "/uploads/**",
       },
+      // Image Server - localhost:3001
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "3001",
+        pathname: "/uploads/**",
+      },
+      // Allow 127.0.0.1 for localhost
+      {
+        protocol: "http",
+        hostname: "127.0.0.1",
+        port: "3001",
+        pathname: "/uploads/**",
+      },
     ],
+    // Allow unoptimized images in development to bypass private IP check
+    unoptimized: process.env.NODE_ENV === "development",
   },
 };
 
