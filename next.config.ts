@@ -25,7 +25,14 @@ const nextConfig: NextConfig = {
         port: "8888",
         pathname: "/uploads/**",
       },
-      // Image Server - localhost:3001
+      // Image Server - 13.213.48.10:7777
+      {
+        protocol: "http",
+        hostname: "13.213.48.10",
+        port: "7777",
+        pathname: "/uploads/**",
+      },
+      // Image Server - localhost:3001 (for local development)
       {
         protocol: "http",
         hostname: "localhost",

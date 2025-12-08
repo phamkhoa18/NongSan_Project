@@ -2,7 +2,7 @@
  * Helper function to upload image to Image Server
  */
 
-const IMAGE_SERVER_URL = process.env.IMAGE_SERVER_URL || 'http://localhost:3001';
+const IMAGE_SERVER_URL = process.env.IMAGE_SERVER_URL || 'http://13.213.48.10:7777';
 
 /**
  * Convert Image Server URL to proxy URL for Next.js Image component
@@ -15,7 +15,12 @@ export function getImageProxyUrl(imageUrl: string): string {
   }
 
   // If it's from Image Server, convert to proxy URL
-  if (imageUrl.startsWith(IMAGE_SERVER_URL) || imageUrl.startsWith('http://localhost:3001') || imageUrl.startsWith('http://127.0.0.1:3001')) {
+  if (
+    imageUrl.startsWith(IMAGE_SERVER_URL) ||
+    imageUrl.startsWith('http://localhost:3001') ||
+    imageUrl.startsWith('http://127.0.0.1:3001') ||
+    imageUrl.startsWith('http://13.213.48.10:7777')
+  ) {
     return `/api/image-proxy?url=${encodeURIComponent(imageUrl)}`;
   }
 

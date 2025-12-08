@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const IMAGE_SERVER_URL = process.env.IMAGE_SERVER_URL || "http://localhost:3001";
+const IMAGE_SERVER_URL = process.env.IMAGE_SERVER_URL || "http://13.213.48.10:7777";
 
 /**
  * Proxy images from Image Server to bypass Next.js private IP restriction
