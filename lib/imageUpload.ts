@@ -95,10 +95,40 @@ export async function uploadImageToServer(
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      let errorData = {};
+      
+      if (contentType && contentType.includes('application/json')) {
+        try {
+          errorData = await response.json();
+        } catch (e) {
+          console.error('Failed to parse error response as JSON:', e);
+        }
+      } else {
+        // Response is HTML or other format
+        const text = await response.text();
+        console.error('Image Server returned non-JSON response:', text.substring(0, 200));
+        return {
+          success: false,
+          error: `Image Server không phản hồi đúng định dạng. Kiểm tra server có đang chạy tại ${IMAGE_SERVER_URL} không?`,
+        };
+      }
+      
       return {
         success: false,
         error: errorData.message || `Upload failed with status ${response.status}`,
+      };
+    }
+
+    // Check if response is JSON before parsing
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      const text = await response.text();
+      console.error('Image Server returned non-JSON response:', text.substring(0, 200));
+      return {
+        success: false,
+        error: `Image Server không phản hồi đúng định dạng. Kiểm tra server có đang chạy tại ${IMAGE_SERVER_URL} không?`,
       };
     }
 
@@ -177,10 +207,40 @@ export async function uploadMultipleImagesToServer(
     });
 
     if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
+      // Check if response is JSON
+      const contentType = response.headers.get('content-type');
+      let errorData = {};
+      
+      if (contentType && contentType.includes('application/json')) {
+        try {
+          errorData = await response.json();
+        } catch (e) {
+          console.error('Failed to parse error response as JSON:', e);
+        }
+      } else {
+        // Response is HTML or other format
+        const text = await response.text();
+        console.error('Image Server returned non-JSON response:', text.substring(0, 200));
+        return {
+          success: false,
+          error: `Image Server không phản hồi đúng định dạng. Kiểm tra server có đang chạy tại ${IMAGE_SERVER_URL} không?`,
+        };
+      }
+      
       return {
         success: false,
         error: errorData.message || `Upload failed with status ${response.status}`,
+      };
+    }
+
+    // Check if response is JSON before parsing
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      const text = await response.text();
+      console.error('Image Server returned non-JSON response:', text.substring(0, 200));
+      return {
+        success: false,
+        error: `Image Server không phản hồi đúng định dạng. Kiểm tra server có đang chạy tại ${IMAGE_SERVER_URL} không?`,
       };
     }
 

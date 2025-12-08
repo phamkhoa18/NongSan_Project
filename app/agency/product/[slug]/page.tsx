@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import ToastContainer from "../../../common/Toast";
 import { useToast } from "../../../common/useToast";
+import { getImageProxyUrl } from "@/lib/imageUpload";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -102,6 +103,15 @@ export default function ProductDetailPage() {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+  };
+
+  // Helper to get image URL (convert Image Server URLs to proxy if needed)
+  const getImageUrl = (imageUrl: string): string => {
+    if (!imageUrl) return "/sp/1.jpg";
+    // If it's a relative URL, return as is
+    if (imageUrl.startsWith("/")) return imageUrl;
+    // If it's from Image Server, use proxy
+    return getImageProxyUrl(imageUrl);
   };
 
   // Fetch product by slug
@@ -588,12 +598,13 @@ export default function ProductDetailPage() {
                       <SwiperSlide key={i}>
                         <div className="relative w-full aspect-square">
                           <Image
-                            src={img}
+                            src={getImageUrl(img)}
                             alt={`${product.name} ${i + 1}`}
                             fill
                             className="object-contain p-6"
                             priority={i === 0}
                             sizes="100vw"
+                            unoptimized={img?.startsWith("http://13.213.48.10:7777")}
                           />
                         </div>
                       </SwiperSlide>
@@ -651,11 +662,12 @@ export default function ProductDetailPage() {
                         }`}
                       >
                         <Image
-                          src={img}
+                          src={getImageUrl(img)}
                           alt={`${product.name} thumbnail ${i}`}
                           fill
                           className="object-contain p-1"
                           sizes="64px"
+                          unoptimized={img?.startsWith("http://13.213.48.10:7777")}
                         />
                       </button>
                     ))}
@@ -667,12 +679,13 @@ export default function ProductDetailPage() {
                   {product.images && product.images.length > 0 ? (
                     <>
                       <Image
-                        src={product.images[selectedImage] || product.images[0]}
+                        src={getImageUrl(product.images[selectedImage] || product.images[0])}
                         alt={product.name}
                         fill
                         className="object-contain p-8"
                         priority
                         sizes="500px"
+                        unoptimized={product.images[selectedImage]?.startsWith("http://13.213.48.10:7777")}
                       />
                       {discount > 0 && (
                         <div className="absolute top-4 right-4 bg-red-500 text-white px-2.5 py-1 rounded-md text-[10px] font-semibold">
@@ -926,11 +939,12 @@ export default function ProductDetailPage() {
                       {/* Image Container */}
                       <div className="relative w-full aspect-square overflow-hidden bg-gray-50 z-0">
                         <Image
-                          src={relatedProduct.img}
+                          src={getImageUrl(relatedProduct.img)}
                           alt={relatedProduct.name}
                           fill
                           className="object-cover transition-transform duration-500"
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 20vw"
+                          unoptimized={relatedProduct.img?.startsWith("http://13.213.48.10:7777")}
                         />
 
                         {/* Discount Badge */}
@@ -1085,9 +1099,10 @@ export default function ProductDetailPage() {
                   {product.images && product.images.length > 0 && (
                     <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-gray-200 shrink-0">
                       <Image
-                        src={product.images[0]}
+                        src={getImageUrl(product.images[0])}
                         alt={product.name}
                         fill
+                        unoptimized={product.images[0]?.startsWith("http://13.213.48.10:7777")}
                         className="object-cover"
                         sizes="64px"
                       />

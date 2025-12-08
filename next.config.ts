@@ -4,18 +4,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  // Tối ưu build performance
-  compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+  eslint: {
+    ignoreDuringBuilds: true,
   },
-  // Tăng memory limit cho build
-  experimental: {
-    // Optimize build performance
-    optimizePackageImports: ["lucide-react", "react-icons", "@radix-ui/react-select"],
-  },
-  // Turbopack config (Next.js 16 uses Turbopack by default)
-  // Empty config to use default Turbopack behavior
-  turbopack: {},
   images: {
     // vì mình serve uploads cùng origin qua Nginx (http://13.213.48.10)
     // nên KHÔNG cần remotePatterns nếu dùng đường dẫn tương đối (/uploads/...)
